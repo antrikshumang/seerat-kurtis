@@ -1009,7 +1009,7 @@ a.contact-link:hover { text-decoration: underline; }
   color: rgba(255, 255, 255, 0.3);
 }
 
-/* ---- WHATSAPP FLOAT ---- */
+/* ---- WHATSAPP FLOAT (desktop only) ---- */
 .wa-float {
   position: fixed;
   bottom: 28px;
@@ -1061,6 +1061,78 @@ a.contact-link:hover { text-decoration: underline; }
 
 .wa-float:hover .wa-tooltip { opacity: 1; }
 
+/* ---- BOTTOM NAV (mobile app) ---- */
+.bottom-nav {
+  display: none;
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  z-index: 200;
+  background: rgba(255, 255, 255, 0.96);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border-top: 1px solid rgba(139, 26, 74, 0.1);
+  padding: 8px 0 max(env(safe-area-inset-bottom, 0px), 8px);
+  flex-direction: row;
+  align-items: flex-start;
+  justify-content: space-around;
+  box-shadow: 0 -4px 24px rgba(0, 0, 0, 0.08);
+}
+
+.bnav-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+  text-decoration: none;
+  color: var(--gray);
+  font-size: 11px;
+  font-weight: 500;
+  padding: 6px 12px;
+  border-radius: 12px;
+  transition: color 0.2s;
+  min-width: 48px;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.bnav-item.active,
+.bnav-item:active {
+  color: var(--rose);
+}
+
+.bnav-item svg {
+  transition: stroke 0.2s;
+}
+
+.bnav-item.active svg {
+  stroke: var(--rose);
+}
+
+.bnav-cta {
+  color: #25D366;
+  margin-top: -20px;
+}
+
+.bnav-cta span { color: #25D366; }
+
+.bnav-wa-circle {
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  background: #25D366;
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 16px rgba(37, 211, 102, 0.45);
+  transition: transform 0.2s;
+}
+
+.bnav-cta:active .bnav-wa-circle {
+  transform: scale(0.92);
+}
+
 /* ---- RESPONSIVE ---- */
 @media (max-width: 1024px) {
   .why-grid {
@@ -1084,21 +1156,45 @@ a.contact-link:hover { text-decoration: underline; }
 }
 
 @media (max-width: 768px) {
+  /* Show bottom nav, hide desktop nav & float button */
+  .bottom-nav { display: flex; }
+  .wa-float { display: none; }
   .nav-links, .nav-cta { display: none; }
   .hamburger { display: flex; }
 
+  /* Add bottom padding so content isn't hidden under bottom nav */
+  body { padding-bottom: 72px; }
+
+  /* Nav always solid on mobile */
+  .nav {
+    background: rgba(255, 255, 255, 0.97);
+    backdrop-filter: blur(12px);
+    box-shadow: 0 1px 12px rgba(139, 26, 74, 0.08);
+  }
+
   .hero-content {
     margin-left: 0;
-    padding: 100px 24px 60px;
+    padding: 88px 20px 48px;
     text-align: center;
   }
 
+  .hero-heading { font-size: 42px; }
   .hero-actions { justify-content: center; }
   .hero-stats { justify-content: center; }
   .hero-scroll { display: none; }
 
+  /* Two-column product grid on tablet-phone */
   .product-grid {
-    grid-template-columns: 1fr;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+  }
+
+  /* Show quick-order button always on touch */
+  .quick-order {
+    opacity: 1;
+    transform: translateY(0);
+    font-size: 11px;
+    padding: 8px 12px;
   }
 
   .why-grid {
@@ -1125,13 +1221,31 @@ a.contact-link:hover { text-decoration: underline; }
   }
 
   .footer-brand { grid-column: auto; }
+
+  /* Sections more compact on mobile */
+  .collection, .about, .why, .how-to-order, .contact {
+    padding: 64px 0;
+  }
+
+  .section-header { margin-bottom: 40px; }
 }
 
 @media (max-width: 480px) {
-  .hero-heading { font-size: 44px; }
-  .hero-actions { flex-direction: column; }
+  /* Single-column on very small phones */
+  .product-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .hero-heading { font-size: 36px; }
+  .hero-sub { font-size: 15px; }
+  .hero-actions { flex-direction: column; gap: 12px; }
   .btn-primary, .btn-outline { text-align: center; justify-content: center; }
-  .hero-stats { flex-wrap: wrap; gap: 20px; }
+  .hero-stats { flex-wrap: wrap; gap: 16px; }
   .stat-divider { display: none; }
-  .about-img-stack { height: 320px; }
+  .about-img-stack { height: 280px; }
+
+  .product-info { padding: 14px 16px 18px; }
+  .product-info h3 { font-size: 16px; }
+
+  .footer-bottom { padding-bottom: max(env(safe-area-inset-bottom, 16px), 16px); }
 }
